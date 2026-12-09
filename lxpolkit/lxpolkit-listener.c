@@ -94,6 +94,10 @@ static void on_completed(PolkitAgentSession* session, gboolean authorized, DlgDa
         on_user_changed(GTK_COMBO_BOX(data->id), data);
         return;
     }
+    if(!authorized && g_cancellable_is_cancelled(data->cancellable))
+        g_simple_async_result_set_error(data->result,
+            POLKIT_ERROR, POLKIT_ERROR_CANCELLED,
+            "Authentication cancelled");
     g_simple_async_result_complete(data->result);
     dlg_data_free(data);
 }
