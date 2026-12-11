@@ -1104,6 +1104,16 @@ public class KeyringApp: SimpleAppObject
                 this.command = create_command;
                 break;
             case "ssh-agent":
+                string? ssh_auth_sock = Environment.get_variable("SSH_AUTH_SOCK");
+
+                if (ssh_auth_sock != null && ssh_auth_sock != "")
+                {
+                    message ("Using existing SSH agent");
+                    this.name = "";
+                    this.command = {""};
+                    break;
+                }
+
                 string tmp_command = "/usr/bin/ssh-agent -s";
                 string[] create_command = tmp_command.split_set(" ",0);
                 this.name = create_command[0];
