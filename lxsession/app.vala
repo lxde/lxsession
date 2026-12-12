@@ -130,6 +130,12 @@ public class AppObject: GLib.Object
         message("%s exit with this type of exit: %i", this.name, status);
 
         Process.close_pid (pid);
+        if (this.pid != pid)
+        {
+            return;
+        }
+
+        this.pid = 0;
 
         if (this.guard == true)
         {
@@ -341,10 +347,19 @@ public class WindowsManagerApp: SimpleAppObject
 
     private void callback_pid(Pid pid, int status)
     {
-        /* Help :  http://en.wikipedia.org/wiki/Signal_(computing) 
+        /* Help :  http://en.wikipedia.org/wiki/Signal_(computing)
                    http://valadoc.org/glib-2.0/GLib.ProcessSignal.html
         */
         message("%s exit with this type of exit: %i\n", this.name, status);
+
+        Process.close_pid (pid);
+
+        if (this.pid != pid)
+        {
+            return;
+        }
+
+        this.pid = 0;
 
         if (status == -1)
         {
@@ -353,11 +368,9 @@ public class WindowsManagerApp: SimpleAppObject
             global_settings.set_generic_default("Session", "windows_manager", "command", "string", "wm_safe");
         }
 
-        Process.close_pid (pid);
-
         if (this.guard == true)
-        { 
-	        switch (status)
+        {
+            switch (status)
             {
                 case 0:
                     message("Exit normal, don't reload");
@@ -380,7 +393,7 @@ public class WindowsManagerApp: SimpleAppObject
                         message("Application crashed too much, stop reloading");
                     }
                     break;
-	        }
+            }
         }
     }
 
