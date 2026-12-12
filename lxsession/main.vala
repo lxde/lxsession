@@ -518,7 +518,14 @@ namespace Lxsession {
         }
 
         /* start main loop */
-        new MainLoop().run();
+        var loop = new MainLoop();
+
+        GLib.Unix.signal_add(Posix.SIGTERM, () => {
+            loop.quit();
+            return true;
+        });
+
+        loop.run();
 
         if (global_clipboard != null)
         {
