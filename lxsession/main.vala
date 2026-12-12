@@ -518,14 +518,21 @@ namespace Lxsession {
         }
 
         /* start main loop */
-        new MainLoop().run();
+        var loop = new MainLoop();
+
+        GLib.Unix.signal_add(Posix.SIGTERM, () => {
+            loop.quit();
+            return true;
+        });
+
+        loop.run();
 
         if (global_clipboard != null)
         {
             global_clipboard.desactivate();
         }
 
-        if (global_settings.get_item_string("Session", "polkit", "command") != null)
+        if (global_polkit != null)
         {
             global_polkit.deactivate();
             global_polkit.stop();
@@ -549,11 +556,6 @@ namespace Lxsession {
         if (global_desktop != null)
         {
             global_desktop.stop();
-        }
-
-        if (global_polkit != null)
-        {
-            global_polkit.stop();
         }
 
         if (global_screensaver != null)
