@@ -197,6 +197,14 @@ namespace Lxsession {
         */
          environment.export_env();
 
+        /* Initialize SSH agent before launching session applications */
+        if (global_settings.get_item_string("Session", "keyring", "command") == "ssh-agent")
+        {
+            var keyring = new KeyringApp();
+            global_keyring = keyring;
+            global_keyring.activate();
+        }
+
         /* Conf Files */
         string conffiles_conf = get_config_path ("conffiles.conf");
         if (FileUtils.test (conffiles_conf, FileTest.EXISTS))
@@ -456,11 +464,12 @@ namespace Lxsession {
             xrandr.launch();
         }
 
-        if (global_settings.get_item_string("Session", "keyring", "command") != null)
+        if (global_keyring == null &&
+            global_settings.get_item_string("Session", "keyring", "command") != null)
         {
             var keyring = new KeyringApp();
             global_keyring = keyring;
-            global_keyring.launch();
+            global_keyring.activate();
         }
 
         if (global_settings.get_item_string("Session", "a11y", "command") != null)
@@ -526,6 +535,12 @@ namespace Lxsession {
         });
 
         loop.run();
+
+        /* Stop the session-owned SSH agent */
+        if (global_keyring != null)
+        {
+            global_keyring.deactivate(true);
+        }
 
         if (global_clipboard != null)
         {

@@ -1098,9 +1098,283 @@ public class KeyringApp: SimpleAppObject
     string keyring_command;
     string keyring_type;
 
+    private string? agent_dir = null;
+    private string? agent_socket = null;
+    private bool owns_ssh_agent = false;
+    private Pid agent_pid = 0;
+    private uint agent_monitor_id = 0;
+
     public KeyringApp ()
     {
         init();
+    }
+
+    private bool wait_for_agent(string socket_path)
+    {
+        var address = new UnixSocketAddress(socket_path);
+        var client = new SocketClient();
+
+        client.set_enable_proxy(false);
+        client.set_timeout(1);
+
+        int64 deadline = GLib.get_monotonic_time() + 2000000;
+
+        while (GLib.get_monotonic_time() < deadline)
+        {
+            if (!agent_is_running())
+            {
+                return false;
+            }
+
+            try
+            {
+                var connection = client.connect(address);
+                connection.close();
+                return true;
+            }
+            catch (Error err)
+            {
+                Thread.usleep(20000);
+            }
+        }
+
+        return false;
+    }
+
+    private void cleanup_agent_socket()
+    {
+        if (agent_socket != null)
+        {
+            if (FileUtils.unlink(agent_socket) != 0 &&
+                Posix.errno != Posix.ENOENT)
+            {
+                warning("Cannot remove SSH agent socket: %s",
+                        agent_socket);
+            }
+
+            agent_socket = null;
+        }
+
+        if (agent_dir != null)
+        {
+            if (DirUtils.remove(agent_dir) != 0 &&
+                Posix.errno != Posix.ENOENT)
+            {
+                warning("Cannot remove SSH agent directory: %s",
+                        agent_dir);
+            }
+
+            agent_dir = null;
+        }
+    }
+
+    private void cleanup_agent_environment()
+    {
+        if (agent_socket != null &&
+            Environment.get_variable("SSH_AUTH_SOCK") == agent_socket)
+        {
+            Environment.unset_variable("SSH_AUTH_SOCK");
+            Environment.unset_variable("SSH_AGENT_PID");
+        }
+    }
+
+    private bool agent_is_running()
+    {
+        if (agent_pid == 0)
+        {
+            return false;
+        }
+
+        int status;
+        int result = -1;
+
+        do
+        {
+            result = (int) Posix.waitpid(
+                (Posix.pid_t) agent_pid,
+                out status,
+                Posix.WNOHANG);
+        }
+        while (result == -1 && Posix.errno == Posix.EINTR);
+
+        if (result == 0)
+        {
+            return true;
+        }
+
+        if (result > 0 || (result == -1 && Posix.errno == Posix.ECHILD))
+        {
+            Process.close_pid(agent_pid);
+            agent_pid = 0;
+            return false;
+        }
+
+        warning("Cannot determine SSH agent process status");
+        return false;
+    }
+
+    private bool monitor_agent()
+    {
+        if (agent_is_running())
+        {
+            return true;
+        }
+
+        if (agent_pid != 0)
+        {
+            return true;
+        }
+
+        warning("Session SSH agent exited unexpectedly");
+
+        agent_monitor_id = 0;
+        deactivate();
+
+        return false;
+    }
+
+    public void deactivate(bool shutting_down = false)
+    {
+        if (!owns_ssh_agent)
+        {
+            return;
+        }
+
+        if (agent_monitor_id != 0)
+        {
+            Source.remove(agent_monitor_id);
+            agent_monitor_id = 0;
+        }
+
+        if (agent_is_running())
+        {
+            Posix.kill((Posix.pid_t) agent_pid, Posix.SIGTERM);
+
+            int64 deadline = GLib.get_monotonic_time() + 1000000;
+
+            while (agent_is_running() &&
+                   GLib.get_monotonic_time() < deadline)
+            {
+                Thread.usleep(20000);
+            }
+        }
+
+        if (agent_is_running())
+        {
+            warning("SSH agent did not terminate, sending SIGKILL");
+
+            Posix.kill((Posix.pid_t) agent_pid, Posix.SIGKILL);
+
+            int64 deadline = GLib.get_monotonic_time() + 1000000;
+
+            while (agent_is_running() &&
+                   GLib.get_monotonic_time() < deadline)
+            {
+                Thread.usleep(20000);
+            }
+        }
+
+        if (agent_pid != 0)
+        {
+            warning("SSH agent termination could not be confirmed");
+
+            if (!shutting_down)
+            {
+                agent_monitor_id = Timeout.add(1000, monitor_agent);
+            }
+
+            return;
+        }
+
+        cleanup_agent_environment();
+        cleanup_agent_socket();
+
+        owns_ssh_agent = false;
+    }
+
+    public void activate()
+    {
+        if (keyring_command != "ssh-agent")
+        {
+            this.launch();
+            return;
+        }
+
+        if (owns_ssh_agent)
+        {
+            return;
+        }
+
+        string? ssh_auth_sock = Environment.get_variable("SSH_AUTH_SOCK");
+
+        if (ssh_auth_sock != null && ssh_auth_sock != "")
+        {
+            message("Using existing SSH agent");
+            return;
+        }
+
+        try
+        {
+            agent_dir = DirUtils.make_tmp("lxsession-ssh-XXXXXX");
+            agent_socket = Path.build_filename(agent_dir, "agent.sock");
+        }
+        catch (FileError err)
+        {
+            warning("Cannot create SSH agent directory: %s", err.message);
+            return;
+        }
+
+        try
+        {
+            string[] argv = {"ssh-agent", "-D", "-a", agent_socket};
+
+            Process.spawn_async(
+                null,
+                argv,
+                Environ.get(),
+                SpawnFlags.SEARCH_PATH | SpawnFlags.DO_NOT_REAP_CHILD,
+                null,
+                out agent_pid);
+        }
+        catch (SpawnError err)
+        {
+            warning("Cannot launch SSH agent: %s", err.message);
+            agent_pid = 0;
+            cleanup_agent_socket();
+            return;
+        }
+
+        owns_ssh_agent = true;
+        if (!wait_for_agent(agent_socket))
+        {
+            warning("SSH agent failed to become ready");
+            deactivate();
+            return;
+        }
+
+        if (!Environment.set_variable("SSH_AUTH_SOCK", agent_socket, true) ||
+            !Environment.set_variable("SSH_AGENT_PID", ((int) agent_pid).to_string(), true))
+        {
+            warning("Cannot export SSH agent environment");
+            deactivate();
+            return;
+        }
+
+        agent_monitor_id = Timeout.add(1000, monitor_agent);
+
+        message("Started session SSH agent with PID %d", (int) agent_pid);
+    }
+
+    public void reactivate()
+    {
+        if (keyring_command == "ssh-agent")
+        {
+            activate();
+        }
+        else
+        {
+            this.reload();
+        }
     }
 
     public override void read_settings()
@@ -1117,20 +1391,8 @@ public class KeyringApp: SimpleAppObject
                 this.command = create_command;
                 break;
             case "ssh-agent":
-                string? ssh_auth_sock = Environment.get_variable("SSH_AUTH_SOCK");
-
-                if (ssh_auth_sock != null && ssh_auth_sock != "")
-                {
-                    message ("Using existing SSH agent");
-                    this.name = "";
-                    this.command = {""};
-                    break;
-                }
-
-                string tmp_command = "/usr/bin/ssh-agent -s";
-                string[] create_command = tmp_command.split_set(" ",0);
-                this.name = create_command[0];
-                this.command = create_command;
+                this.name = "";
+                this.command = {""};
                 break;
             default:
                 string[] create_command = keyring_command.split_set(" ",0);
