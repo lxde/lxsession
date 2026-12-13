@@ -610,7 +610,8 @@ namespace Lxsession
         public void KeyringActivate()
         {
             message("Reload security");
-            if (global_settings.get_item_string("Session", "xrandr", "command") == null)
+
+            if (global_settings.get_item_string("Session", "keyring", "command") == null)
             {
                 warning("Security keyring not set");
             }
@@ -619,12 +620,12 @@ namespace Lxsession
                 message("Keyring doesn't exist, creating it");
                 var keyring = new KeyringApp();
                 global_keyring = keyring;
-                global_keyring.launch();
+                global_keyring.activate();
             }
             else
             {
                 message("Reload existing keyring");
-                global_keyring.reload();
+                global_keyring.reactivate();
             }
         }
 

@@ -419,6 +419,7 @@ lxsession_lxsession_SOURCES = \
 lxsession_lxsession_VALAFLAGS = \
     --vapidir=$(srcdir)/vapi \
     --pkg gio-2.0 \
+    --pkg gio-unix-2.0 \
     --pkg posix \
     --pkg lxsettings-daemon \
     $(buildinclip_VALAFLAGS) \
