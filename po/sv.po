@@ -390,7 +390,7 @@ msgstr "Starta automatiskt"
 
 #: ../data/ui/lxsession-default-apps.ui.h:54
 msgid "Laptop mode"
-msgstr "Bärbar dator-läge"
+msgstr "Bärbart läge"
 
 #: ../data/ui/lxsession-default-apps.ui.h:55
 msgid "<b>General settings</b>"
