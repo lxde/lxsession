@@ -114,7 +114,7 @@ msgid ""
 "Authentication failed!\n"
 "Wrong password?"
 msgstr ""
-"Autentisiering misslyckades!\n"
+"Autentiseringen misslyckades!\n"
 "Fel lösenord?"
 
 #: ../lxpolkit/lxpolkit-listener.c:106
@@ -151,8 +151,8 @@ msgid ""
 "Command line used to launch window manager\n"
 "(The default window manager command for LXDE should be openbox-lxde)"
 msgstr ""
-"Kommandorad för att start fönsterhanterare\n"
-"(openbox-lxde bör standardkommando för att starta fönsterhanteraren för LXDE)"
+"Kommandorad för att starta fönsterhanteraren\n"
+"(openbox-lxde bör vara standardkommandot för LXDE)"
 
 #: ../data/ui/lxsession-edit.ui.h:7
 msgid ""
@@ -202,11 +202,11 @@ msgstr "E-post"
 
 #: ../data/ui/lxsession-default-apps.ui.h:7
 msgid "Communication 1"
-msgstr "Communication 1"
+msgstr "Kommunikation 1"
 
 #: ../data/ui/lxsession-default-apps.ui.h:8
 msgid "Communication 2"
-msgstr "Communication 2"
+msgstr "Kommunikation 2"
 
 #: ../data/ui/lxsession-default-apps.ui.h:9
 msgid "Widget 1"
@@ -214,11 +214,11 @@ msgstr "Widget 1"
 
 #: ../data/ui/lxsession-default-apps.ui.h:10
 msgid "Launcher manager"
-msgstr "Hanterare för start av program"
+msgstr "Programstartare"
 
 #: ../data/ui/lxsession-default-apps.ui.h:11
 msgid "Screenshot manager"
-msgstr "Hanterare för skärmavbildningar"
+msgstr "Skärmbildsverktyg"
 
 #: ../data/ui/lxsession-default-apps.ui.h:12
 msgid "PDF Reader"
@@ -242,7 +242,7 @@ msgstr "Textredigerare"
 
 #: ../data/ui/lxsession-default-apps.ui.h:17
 msgid "Archive"
-msgstr "Arkiv"
+msgstr "Arkivhanterare"
 
 #: ../data/ui/lxsession-default-apps.ui.h:18
 msgid "Charmap"
@@ -258,7 +258,7 @@ msgstr "Kalkylblad"
 
 #: ../data/ui/lxsession-default-apps.ui.h:21
 msgid "Bittorent"
-msgstr "Bittorent"
+msgstr "BitTorrent"
 
 #: ../data/ui/lxsession-default-apps.ui.h:22
 msgid "Document"
@@ -282,7 +282,7 @@ msgstr "Diskverktyg"
 
 #: ../data/ui/lxsession-default-apps.ui.h:27
 msgid "Tasks monitor"
-msgstr "Aktivitetshanterare"
+msgstr "Processövervakare"
 
 #: ../data/ui/lxsession-default-apps.ui.h:28
 msgid "Launching applications"
@@ -314,7 +314,7 @@ msgstr "Skärmsläckare"
 
 #: ../data/ui/lxsession-default-apps.ui.h:35
 msgid "Power Manager"
-msgstr "Energihantering"
+msgstr "Energihanterare"
 
 #: ../data/ui/lxsession-default-apps.ui.h:36
 msgid "Polkit agent"
@@ -322,7 +322,7 @@ msgstr "Polkitagent"
 
 #: ../data/ui/lxsession-default-apps.ui.h:37
 msgid "Network GUI"
-msgstr "GUI för nätverkshantering"
+msgstr "Grafiskt gränssnitt för nätverkshantering"
 
 #: ../data/ui/lxsession-default-apps.ui.h:38
 msgid "Lock screen manager"
@@ -338,7 +338,7 @@ msgstr "Hanterare för arbetsytor"
 
 #: ../data/ui/lxsession-default-apps.ui.h:41
 msgid "Quit manager"
-msgstr "Hanterare för avslutning"
+msgstr "Hanterare för sessionsavslutning"
 
 #: ../data/ui/lxsession-default-apps.ui.h:42
 msgid "Upgrade manager"
@@ -390,7 +390,7 @@ msgstr "Starta automatiskt"
 
 #: ../data/ui/lxsession-default-apps.ui.h:54
 msgid "Laptop mode"
-msgstr "Laptop-läge"
+msgstr "Läge för bärbar dator"
 
 #: ../data/ui/lxsession-default-apps.ui.h:55
 msgid "<b>General settings</b>"
@@ -428,7 +428,7 @@ msgstr "Modell"
 
 #: ../data/ui/lxsession-default-apps.ui.h:63
 msgid "Layout"
-msgstr "Utseende"
+msgstr "Layout"
 
 #: ../data/ui/lxsession-default-apps.ui.h:64
 msgid "Variant"
@@ -440,7 +440,7 @@ msgstr "Alternativ"
 
 #: ../data/ui/lxsession-default-apps.ui.h:66
 msgid "<b>Keymap</b>"
-msgstr "<b>Teckenkarta</b>"
+msgstr "<b>Tangentbordslayout</b>"
 
 #: ../data/ui/lxsession-default-apps.ui.h:67
 msgid "Settings"
@@ -503,7 +503,7 @@ msgstr "Extra: Lägg till en extra flagga till start-alternativ\n"
 #: ../lxsession-default-apps/main.vala:161
 msgid ""
 "Mime association: Automatically associates mime types to this application?\n"
-msgstr "Mime-hantering: Automatisk koppling av Mime för detta program?\n"
+msgstr "MIME-koppling: Koppla automatiskt MIME-typer till det här programmet?\n"
 
 #: ../lxsession-default-apps/main.vala:162
 msgid ""
@@ -575,8 +575,8 @@ msgid ""
 "Desktop manager draws the desktop and manages the icons inside it.\n"
 "You can manage it with the file manager by setting \"filemanager\""
 msgstr ""
-"Skrivbordshanteraren ritar upp skrivbordet och hanterar ikonerna på det.\n"
-"Filhanteraren kan användas för detta."
+"Skrivbordshanteraren ritar upp skrivbordet och hanterar dess ikoner.\n"
+"Du kan använda filhanteraren genom att ange ”filemanager”."
 
 #: ../lxsession-default-apps/main.vala:195
 msgid "Wallpaper: Set an image path to draw the wallpaper"
@@ -588,26 +588,23 @@ msgstr ""
 msgid ""
 "Screensaver is a program which displays animations when your computer is "
 "idle"
-msgstr ""
-"Skärmsläckare är ett program som hanterar animationer när datorn inte aktivt"
-" används."
+msgstr "En skärmsläckare visar animationer när datorn är inaktiv."
 
 #: ../lxsession-default-apps/main.vala:203
 msgid ""
 "Power Manager helps you to reduce the usage of batteries. You probably don't need one if you have a desktop computer.\n"
 "Auto option will set it automatically, depending of the laptop mode option."
 msgstr ""
-"Strömhanteraren hjälper dig minska användandet av batterier. Detta behövs vanligen endast på bärbara datorer.\n"
-"Automatiska inställningar kommer att aktivera detta om det behövs."
+"Energihanteraren hjälper dig att minska batteriförbrukningen. Den behövs vanligtvis bara på bärbara datorer.\n"
+"Alternativet Auto styrs av inställningen för bärbar dator."
 
 #: ../lxsession-default-apps/main.vala:208
 msgid ""
 "Polkit agent provides authorisations to use some actions, like suspend, "
 "hibernate, using Consolekit ... It's not advised to make it blank."
 msgstr ""
-"Polkit-agenten används för att tilåta att vissa händelser kan styras av "
-"vanliga användare. Exempelvis att sätta datorn i vänteläge eller viloläge "
-"genom Consolekit. DU bör inte radera detta värde."
+"Polkit-agenten ger behörighet till vissa åtgärder, som vänteläge och "
+"viloläge via ConsoleKit. Det avråds från att lämna detta värde tomt."
 
 #: ../lxsession-default-apps/main.vala:213
 msgid "Set an utility to manager connections, such as nm-applet"
@@ -624,8 +621,8 @@ msgstr ""
 #: ../lxsession-default-apps/main.vala:223
 msgid "Use another communication software (an IRC client, an IM client ...)"
 msgstr ""
-"Använd annan kommunikationsmjukvara (en IRC-klient, en klient för "
-"direktmeddelanden...)"
+"Använd ett annat kommunikationsprogram (en IRC-klient, en klient för "
+"direktmeddelanden …)"
 
 #: ../lxsession-default-apps/main.vala:228
 msgid "Terminal by default to launch command line."
@@ -665,7 +662,7 @@ msgstr "Videoprogram"
 
 #: ../lxsession-default-apps/main.vala:268
 msgid "Audio application"
-msgstr "Ljudrogram"
+msgstr "Ljudprogram"
 
 #: ../lxsession-default-apps/main.vala:273
 msgid "Application to display images"
@@ -685,7 +682,7 @@ msgstr "Program för att visa teckenkartan (charmap)"
 
 #: ../lxsession-default-apps/main.vala:293
 msgid "Calculator application"
-msgstr "Miniräknar-program"
+msgstr "Miniräknarprogram"
 
 #: ../lxsession-default-apps/main.vala:298
 msgid "Application to create spreedsheet, like gnumeric"
@@ -717,11 +714,11 @@ msgstr "Program för att hantera diskar"
 
 #: ../lxsession-default-apps/main.vala:333
 msgid "Application to monitor tasks running on your system"
-msgstr "Program för att övervaka aktuella tjänster som körs på systemet"
+msgstr "Program för att övervaka processer som körs på systemet"
 
 #: ../lxsession-default-apps/main.vala:338
 msgid "Application to lock your screen"
-msgstr "Program för att låsa systemet"
+msgstr "Program för att låsa skärmen"
 
 #: ../lxsession-default-apps/main.vala:343
 msgid "Managing your audio configuration"
@@ -773,7 +770,7 @@ msgstr "Manuell inställning"
 
 #: ../lxsession-default-apps/combobox.vala:165
 msgid "Mime Association"
-msgstr "Mime-bindningar"
+msgstr "MIME-koppling"
 
 #: ../lxsession-default-apps/combobox.vala:194
 msgid "Available applications"
@@ -781,7 +778,7 @@ msgstr "Tillgängliga program"
 
 #: ../lxsession-default-apps/combobox.vala:240
 msgid "Autostart the application?"
-msgstr "Autostarta programmet?"
+msgstr "Starta programmet automatiskt?"
 
 #: ../lxsession-default-apps/combobox.vala:261
 msgid "Handle the desktop with it?"
@@ -797,7 +794,7 @@ msgstr "Inaktivera"
 
 #: ../lxsession-default-apps/combobox.vala:564
 msgid "Do you want to associate the following Mimetype?\n"
-msgstr "Vill du ange bindning för följande mime-typer?\n"
+msgstr "Vill du koppla följande MIME-typer till programmet?\n"
 
 #: ../lxsession-default-apps/combobox.vala:612
 msgid "Cancel"
