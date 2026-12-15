@@ -20,7 +20,7 @@ msgstr ""
 
 #: ../lxclipboard/main.vala:35
 msgid "lxclipboard is already running."
-msgstr ""
+msgstr "lxclipboard körs redan."
 
 #: ../lxsession-logout/lxsession-logout.c:52
 msgid "Custom message to show on the dialog"
@@ -44,7 +44,7 @@ msgstr "Position för banderollen"
 
 #: ../lxsession-logout/lxsession-logout.c:55
 msgid "Hide button"
-msgstr ""
+msgstr "Dölj knapp"
 
 #: ../lxsession-logout/lxsession-logout.c:627
 #, c-format
@@ -54,12 +54,12 @@ msgstr "Fel: %s\n"
 #: ../lxsession-logout/lxsession-logout.c:757
 #, c-format
 msgid "<b><big>Logout %s %s session?</big></b>"
-msgstr "<b><big>Logga ut %s %s-sessionen?</big></b>"
+msgstr "<b><big>Logga ut från sessionen %s %s?</big></b>"
 
 #: ../lxsession-logout/lxsession-logout.c:759
 #, c-format
 msgid "<b><big>Logout %s session?</big></b>"
-msgstr "<b><big>Logga ut %s-sessionen?</big></b>"
+msgstr "<b><big>Logga ut från sessionen %s?</big></b>"
 
 #: ../lxsession-logout/lxsession-logout.c:769
 msgid "Sh_utdown"
@@ -107,14 +107,14 @@ msgstr "Information"
 
 #: ../lxpolkit/main.vala:40
 msgid "lxpolkit is already running."
-msgstr ""
+msgstr "lxpolkit körs redan."
 
 #: ../lxpolkit/lxpolkit-listener.c:88
 msgid ""
 "Authentication failed!\n"
 "Wrong password?"
 msgstr ""
-"Autentisiering misslyckades!\n"
+"Autentiseringen misslyckades!\n"
 "Fel lösenord?"
 
 #: ../lxpolkit/lxpolkit-listener.c:106
@@ -127,7 +127,6 @@ msgid "Group: %s"
 msgstr "Grupp: %s"
 
 #: ../data/ui/lxsession-edit.ui.h:1
-#, fuzzy
 #| msgid "Desktop Session Settings"
 msgctxt "Title"
 msgid "Desktop Session Settings"
@@ -136,7 +135,8 @@ msgstr "Inställningar för skrivbordssession"
 #: ../data/ui/lxsession-edit.ui.h:2
 msgid "Applications automatically started after entering desktop:"
 msgstr ""
-"Program som automatiskt ska starta efter att skrivbordet blivit tillgängligt:"
+"Program som automatiskt ska starta efter att skrivbordet blivit "
+"tillgängligt:"
 
 #: ../data/ui/lxsession-edit.ui.h:3
 msgid "Automatically Started Applications"
@@ -151,18 +151,16 @@ msgid ""
 "Command line used to launch window manager\n"
 "(The default window manager command for LXDE should be openbox-lxde)"
 msgstr ""
-"Kommandorad för att start fönsterhanterare\n"
-"(openbox-lxde bör standardkommando för att starta fönsterhanteraren för LXDE)"
+"Kommandorad för att starta fönsterhanteraren\n"
+"(openbox-lxde bör vara standardkommandot för LXDE)"
 
 #: ../data/ui/lxsession-edit.ui.h:7
 msgid ""
-"<b>Warning:</b> Do <b>NOT</b> touch this unless you know exactly what you "
-"are doing.\n"
+"<b>Warning:</b> Do <b>NOT</b> touch this unless you know exactly what you are doing.\n"
 "\n"
 "<b>NOTE:</b> This setting will take effect on next login."
 msgstr ""
-"<b>Varning:</b> Ändra <b>INTE</b> detta om du inte är helt säker på vad du "
-"sysslar med.\n"
+"<b>Varning:</b> Ändra <b>INTE</b> detta om du inte är helt säker på vad du sysslar med.\n"
 "\n"
 "<b>OBS!</b> Detta alternativ aktiveras vid din nästa inloggning."
 
@@ -204,11 +202,11 @@ msgstr "E-post"
 
 #: ../data/ui/lxsession-default-apps.ui.h:7
 msgid "Communication 1"
-msgstr "Communication 1"
+msgstr "Kommunikation 1"
 
 #: ../data/ui/lxsession-default-apps.ui.h:8
 msgid "Communication 2"
-msgstr "Communication 2"
+msgstr "Kommunikation 2"
 
 #: ../data/ui/lxsession-default-apps.ui.h:9
 msgid "Widget 1"
@@ -216,11 +214,11 @@ msgstr "Widget 1"
 
 #: ../data/ui/lxsession-default-apps.ui.h:10
 msgid "Launcher manager"
-msgstr "Hanterare för start av program"
+msgstr "Programstartare"
 
 #: ../data/ui/lxsession-default-apps.ui.h:11
 msgid "Screenshot manager"
-msgstr "Hanterare för skärmavbildningar"
+msgstr "Skärmbildsverktyg"
 
 #: ../data/ui/lxsession-default-apps.ui.h:12
 msgid "PDF Reader"
@@ -244,7 +242,7 @@ msgstr "Textredigerare"
 
 #: ../data/ui/lxsession-default-apps.ui.h:17
 msgid "Archive"
-msgstr "Arkiv"
+msgstr "Arkivhanterare"
 
 #: ../data/ui/lxsession-default-apps.ui.h:18
 msgid "Charmap"
@@ -284,7 +282,7 @@ msgstr "Diskverktyg"
 
 #: ../data/ui/lxsession-default-apps.ui.h:27
 msgid "Tasks monitor"
-msgstr "Aktivitetshanterare"
+msgstr "Processövervakare"
 
 #: ../data/ui/lxsession-default-apps.ui.h:28
 msgid "Launching applications"
@@ -316,7 +314,7 @@ msgstr "Skärmsläckare"
 
 #: ../data/ui/lxsession-default-apps.ui.h:35
 msgid "Power Manager"
-msgstr "Energihantering"
+msgstr "Energihanterare"
 
 #: ../data/ui/lxsession-default-apps.ui.h:36
 msgid "Polkit agent"
@@ -324,7 +322,7 @@ msgstr "Polkitagent"
 
 #: ../data/ui/lxsession-default-apps.ui.h:37
 msgid "Network GUI"
-msgstr "GUI för nätverkshantering"
+msgstr "Grafiskt gränssnitt för nätverkshantering"
 
 #: ../data/ui/lxsession-default-apps.ui.h:38
 msgid "Lock screen manager"
@@ -340,7 +338,7 @@ msgstr "Hanterare för arbetsytor"
 
 #: ../data/ui/lxsession-default-apps.ui.h:41
 msgid "Quit manager"
-msgstr "Hanterare för avslutning"
+msgstr "Hanterare för sessionsavslutning"
 
 #: ../data/ui/lxsession-default-apps.ui.h:42
 msgid "Upgrade manager"
@@ -368,7 +366,7 @@ msgstr "Xrandr"
 
 #: ../data/ui/lxsession-default-apps.ui.h:48
 msgid "Core applications"
-msgstr "Huvudapplikationer"
+msgstr "Huvudprogram"
 
 #: ../data/ui/lxsession-default-apps.ui.h:49
 msgid "Disable autostarted applications?"
@@ -392,7 +390,7 @@ msgstr "Starta automatiskt"
 
 #: ../data/ui/lxsession-default-apps.ui.h:54
 msgid "Laptop mode"
-msgstr "Laptop-läge"
+msgstr "Bärbar dator-läge"
 
 #: ../data/ui/lxsession-default-apps.ui.h:55
 msgid "<b>General settings</b>"
@@ -430,7 +428,7 @@ msgstr "Modell"
 
 #: ../data/ui/lxsession-default-apps.ui.h:63
 msgid "Layout"
-msgstr "Utseende"
+msgstr "Layout"
 
 #: ../data/ui/lxsession-default-apps.ui.h:64
 msgid "Variant"
@@ -442,7 +440,7 @@ msgstr "Alternativ"
 
 #: ../data/ui/lxsession-default-apps.ui.h:66
 msgid "<b>Keymap</b>"
-msgstr "<b>Teckenkarta</b>"
+msgstr "<b>Tangentbordslayout</b>"
 
 #: ../data/ui/lxsession-default-apps.ui.h:67
 msgid "Settings"
@@ -491,8 +489,8 @@ msgid ""
 "Manual Settings: Manually sets the command (you need to restart lxsession-"
 "default-apps to see the change)\n"
 msgstr ""
-"Manuell inställning: Ange kommandot manuellt (du behöver starta om lxsession-"
-"default-apps för att detta ska aktiveras)\n"
+"Manuell inställning: Ange kommandot manuellt (du behöver starta om "
+"lxsession-default-apps för att detta ska aktiveras)\n"
 
 #: ../lxsession-default-apps/main.vala:159
 msgid "Session : specify the session\n"
@@ -505,7 +503,7 @@ msgstr "Extra: Lägg till en extra flagga till start-alternativ\n"
 #: ../lxsession-default-apps/main.vala:161
 msgid ""
 "Mime association: Automatically associates mime types to this application?\n"
-msgstr "Mime-hantering: Automatisk koppling av Mime för detta program?\n"
+msgstr "MIME-koppling: Koppla automatiskt MIME-typer till det här programmet?\n"
 
 #: ../lxsession-default-apps/main.vala:162
 msgid ""
@@ -533,48 +531,43 @@ msgstr ""
 #: ../lxsession-default-apps/main.vala:168
 msgid ""
 "Windows manager draws and manage the windows. \n"
-"You can choose openbox, openbox-custom (for a custom openbox configuration, "
-"see \"More\"), kwin, compiz ..."
+"You can choose openbox, openbox-custom (for a custom openbox configuration, see \"More\"), kwin, compiz ..."
 msgstr ""
 "Fönsterhanterare ritar upp och hanterar fönster. \n"
-"Du kan välja openbox, openbox-custom (för anpassad openbox-inställning, läs "
-"vidare under \"Mer\"), kwin, compiz..."
+"Du kan välja openbox, openbox-custom (för anpassad openbox-inställning, läs vidare under \"Mer\"), kwin, compiz..."
 
 #: ../lxsession-default-apps/main.vala:173
 msgid ""
 "Panel is the component usually at the bottom of the screen which manages a "
 "list of opened windows, shortcuts, notification area ..."
 msgstr ""
-"Panelen är vanligen komponenten i nederkant av skärmen som visar en lista "
-"med öppna fönster, genvägar och ett utrymme för notiser..."
+"Panelen, vanligen längst ner på skärmen, hanterar en lista över öppna "
+"fönster, genvägar och ett meddelandefält …"
 
-# Jag förstår nog inte ens vad det står på engelska... trasig översättning från ursprungsspråk till engelska?
+# Jag förstår nog inte ens vad det står på engelska... trasig översättning
+# från ursprungsspråk till engelska?
 #: ../lxsession-default-apps/main.vala:178
 msgid ""
 "Dock is a second panel. It's used to launch a different program to handle a "
 "second type of panel."
 msgstr ""
-"Dock är en annan panel. Den används för att starta ett annat program som "
-"hanterar denna andra typ av panel."
+"En docka är en andra panel. Den används för att starta ett annat program som"
+" hanterar en annan typ av panel."
 
 #: ../lxsession-default-apps/main.vala:183
-#, fuzzy
 msgid ""
 "File manager is the component which open the files.\n"
 "See \"More\" to add options to handle the desktop, or opening files "
 msgstr ""
-"Filehanteraren används för att granska filsystemet och öppna filer.\n"
-"Läs vidare under \"Mer\" om att lägga till alternativ för att hantera "
-"skrivbordet och att öppna filer."
+"Filhanteraren öppnar filerna.\n"
+"Se ”Mer” för att lägga till alternativ för att hantera skrivbordet eller öppna filer."
 
 #: ../lxsession-default-apps/main.vala:188
 msgid ""
-"Composite manager enables graphics effects, like transparency and shadows, "
-"if the windows manager doesn't handle it. \n"
+"Composite manager enables graphics effects, like transparency and shadows, if the windows manager doesn't handle it. \n"
 "Example: compton"
 msgstr ""
-"För att få grafiska effekter som genomskinlighet och skuggor behövs en "
-"kompositionshanterare om fönsterhanteraren inte själv hanterar detta.\n"
+"För att få grafiska effekter som genomskinlighet och skuggor behövs en kompositionshanterare om fönsterhanteraren inte själv hanterar detta.\n"
 "Exempel: compton"
 
 #: ../lxsession-default-apps/main.vala:193
@@ -582,8 +575,8 @@ msgid ""
 "Desktop manager draws the desktop and manages the icons inside it.\n"
 "You can manage it with the file manager by setting \"filemanager\""
 msgstr ""
-"Skrivbordshanteraren ritar upp skrivbordet och hanterar ikonerna på det.\n"
-"Filhanteraren kan användas för detta."
+"Skrivbordshanteraren ritar upp skrivbordet och hanterar dess ikoner.\n"
+"Du kan använda filhanteraren genom att ange ”filemanager”."
 
 #: ../lxsession-default-apps/main.vala:195
 msgid "Wallpaper: Set an image path to draw the wallpaper"
@@ -593,29 +586,25 @@ msgstr ""
 
 #: ../lxsession-default-apps/main.vala:198
 msgid ""
-"Screensaver is a program which displays animations when your computer is idle"
-msgstr ""
-"Skärmsläckare är ett program som hanterar animationer när datorn inte aktivt "
-"används."
+"Screensaver is a program which displays animations when your computer is "
+"idle"
+msgstr "En skärmsläckare visar animationer när datorn är inaktiv."
 
 #: ../lxsession-default-apps/main.vala:203
 msgid ""
-"Power Manager helps you to reduce the usage of batteries. You probably don't "
-"need one if you have a desktop computer.\n"
+"Power Manager helps you to reduce the usage of batteries. You probably don't need one if you have a desktop computer.\n"
 "Auto option will set it automatically, depending of the laptop mode option."
 msgstr ""
-"Strömhanteraren hjälper dig minska användandet av batterier. Detta behövs "
-"vanligen endast på bärbara datorer.\n"
-"Automatiska inställningar kommer att aktivera detta om det behövs."
+"Energihanteraren hjälper dig att minska batteriförbrukningen. Den behövs vanligtvis bara på bärbara datorer.\n"
+"Alternativet Auto styrs av inställningen för bärbar dator."
 
 #: ../lxsession-default-apps/main.vala:208
 msgid ""
 "Polkit agent provides authorisations to use some actions, like suspend, "
 "hibernate, using Consolekit ... It's not advised to make it blank."
 msgstr ""
-"Polkit-agenten används för att tilåta att vissa händelser kan styras av "
-"vanliga användare. Exempelvis att sätta datorn i vänteläge eller viloläge "
-"genom Consolekit. DU bör inte radera detta värde."
+"Polkit-agenten ger behörighet till vissa åtgärder, som vänteläge och "
+"viloläge via ConsoleKit. Lämna inte detta värde tomt."
 
 #: ../lxsession-default-apps/main.vala:213
 msgid "Set an utility to manager connections, such as nm-applet"
@@ -632,12 +621,12 @@ msgstr ""
 #: ../lxsession-default-apps/main.vala:223
 msgid "Use another communication software (an IRC client, an IM client ...)"
 msgstr ""
-"Använd annan kommunikationsmjukvara (en IRC-klient, en klient för "
-"direktmeddelanden...)"
+"Använd ett annat kommunikationsprogram (en IRC-klient, en klient för "
+"direktmeddelanden …)"
 
 #: ../lxsession-default-apps/main.vala:228
 msgid "Terminal by default to launch command line."
-msgstr "Terminalprogram för att köra kommandorad."
+msgstr "Terminalprogram som används för att köra kommandoraden som standard."
 
 #: ../lxsession-default-apps/main.vala:233
 msgid "Application to go to Internet, Google, Facebook, debian.org ..."
@@ -665,7 +654,7 @@ msgstr "Program för att göra skärmavbildningar, t.ex. scrot..."
 
 #: ../lxsession-default-apps/main.vala:258
 msgid "Viewer for PDF, like evince"
-msgstr ""
+msgstr "Visare för PDF-filer, till exempel Evince"
 
 #: ../lxsession-default-apps/main.vala:263
 msgid "Video application"
@@ -673,7 +662,7 @@ msgstr "Videoprogram"
 
 #: ../lxsession-default-apps/main.vala:268
 msgid "Audio application"
-msgstr "Ljudrogram"
+msgstr "Ljudprogram"
 
 #: ../lxsession-default-apps/main.vala:273
 msgid "Application to display images"
@@ -693,7 +682,7 @@ msgstr "Program för att visa teckenkartan (charmap)"
 
 #: ../lxsession-default-apps/main.vala:293
 msgid "Calculator application"
-msgstr "Miniräknar-program"
+msgstr "Miniräknarprogram"
 
 #: ../lxsession-default-apps/main.vala:298
 msgid "Application to create spreedsheet, like gnumeric"
@@ -725,11 +714,11 @@ msgstr "Program för att hantera diskar"
 
 #: ../lxsession-default-apps/main.vala:333
 msgid "Application to monitor tasks running on your system"
-msgstr "Program för att övervaka aktuella tjänster som körs på systemet"
+msgstr "Program för att övervaka processer som körs på systemet"
 
 #: ../lxsession-default-apps/main.vala:338
 msgid "Application to lock your screen"
-msgstr "Program för att låsa systemet"
+msgstr "Program för att låsa skärmen"
 
 #: ../lxsession-default-apps/main.vala:343
 msgid "Managing your audio configuration"
@@ -754,12 +743,10 @@ msgstr "Urklippshantering"
 #: ../lxsession-default-apps/main.vala:368
 msgid ""
 "Managing keyring support.\n"
-"Standard options available \"gnome\" for gnome-keyring support  or \"ssh-"
-"agent\" for ssh-agent support"
+"Standard options available \"gnome\" for gnome-keyring support  or \"ssh-agent\" for ssh-agent support"
 msgstr ""
 "Hantera stöd för nyckelring\n"
-"Standardalternativet är \"gnome\" för gnome-keyring eller \"ssh-agent\" för "
-"att använda en SSH Agent."
+"Standardalternativet är \"gnome\" för gnome-keyring eller \"ssh-agent\" för att använda en SSH Agent."
 
 #: ../lxsession-default-apps/main.vala:373
 msgid ""
@@ -783,7 +770,7 @@ msgstr "Manuell inställning"
 
 #: ../lxsession-default-apps/combobox.vala:165
 msgid "Mime Association"
-msgstr "Mime-bindningar"
+msgstr "MIME-koppling"
 
 #: ../lxsession-default-apps/combobox.vala:194
 msgid "Available applications"
@@ -807,7 +794,7 @@ msgstr "Inaktivera"
 
 #: ../lxsession-default-apps/combobox.vala:564
 msgid "Do you want to associate the following Mimetype?\n"
-msgstr "Vill du ange bindning för följande mime-typer?\n"
+msgstr "Vill du koppla följande MIME-typer till programmet?\n"
 
 #: ../lxsession-default-apps/combobox.vala:612
 msgid "Cancel"
@@ -815,55 +802,54 @@ msgstr "Avbryt"
 
 #: ../lxsession/app.vala:1273
 msgid "Reboot required"
-msgstr ""
+msgstr "Omstart krävs"
 
 #: ../lxsession/app.vala:1301
-#, fuzzy
 #| msgid "_Reboot"
 msgid "Reboot"
-msgstr "Starta _om"
+msgstr "Starta om"
 
 #: ../lxsession/app.vala:1341
-#, fuzzy
 #| msgid "Launcher manager"
 msgid "Launch language support"
-msgstr "Hanterare för start av program"
+msgstr "Starta språkstöd"
 
 #: ../lxsession/app.vala:1374
 msgid "Language support missing"
-msgstr ""
+msgstr "Språkstöd saknas"
 
 #: ../lxsession/app.vala:1416 ../lxsession/app.vala:1520
 msgid "Updates available"
-msgstr ""
+msgstr "Uppdateringar finns"
 
 #: ../lxsession/app.vala:1418
-#, fuzzy
 #| msgid "Launcher manager"
 msgid "Launch Update Manager"
-msgstr "Hanterare för start av program"
+msgstr "Starta uppdateringshanteraren"
 
 #: ../lxsession/app.vala:1493
 msgid ""
 "An error occurred, please run Package Manager from the left-click menu or "
 "apt-get in a terminal to see what is wrong."
 msgstr ""
+"Ett fel inträffade. Starta pakethanteraren från menyn som visas vid "
+"vänsterklick eller kör apt-get i en terminal för att se vad som är fel."
 
 #: ../lxsession/app.vala:1496
 msgid "The error message was: "
-msgstr ""
+msgstr "Felmeddelandet var: "
 
 #: ../lxsession/app.vala:1516
 msgid " Update available"
-msgstr ""
+msgstr " En uppdatering finns"
 
 #: ../lxsession/app.vala:1866
 msgid "Report "
-msgstr ""
+msgstr "Rapportera "
 
 #: ../lxsession/app.vala:1903
 msgid "Crash files available for report"
-msgstr ""
+msgstr "Kraschfiler finns tillgängliga för rapportering"
 
 #~ msgid "Command"
 #~ msgstr "Kommando"
