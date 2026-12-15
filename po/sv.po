@@ -390,7 +390,7 @@ msgstr "Starta automatiskt"
 
 #: ../data/ui/lxsession-default-apps.ui.h:54
 msgid "Laptop mode"
-msgstr "Bärbart läge"
+msgstr "Läge för bärbar dator"
 
 #: ../data/ui/lxsession-default-apps.ui.h:55
 msgid "<b>General settings</b>"
@@ -551,8 +551,8 @@ msgid ""
 "Dock is a second panel. It's used to launch a different program to handle a "
 "second type of panel."
 msgstr ""
-"En docka är en andra panel. Den används för att starta ett annat program som"
-" hanterar en annan typ av panel."
+"En dockningspanel är en andra panel. Den används för att starta ett annat "
+"program som hanterar en annan typ av panel."
 
 #: ../lxsession-default-apps/main.vala:183
 msgid ""
