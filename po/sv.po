@@ -258,7 +258,7 @@ msgstr "Kalkylblad"
 
 #: ../data/ui/lxsession-default-apps.ui.h:21
 msgid "Bittorent"
-msgstr "Bittorent"
+msgstr "BitTorrent"
 
 #: ../data/ui/lxsession-default-apps.ui.h:22
 msgid "Document"
@@ -778,7 +778,7 @@ msgstr "Tillgängliga program"
 
 #: ../lxsession-default-apps/combobox.vala:240
 msgid "Autostart the application?"
-msgstr "Autostarta programmet?"
+msgstr "Starta programmet automatiskt?"
 
 #: ../lxsession-default-apps/combobox.vala:261
 msgid "Handle the desktop with it?"
